@@ -1,0 +1,60 @@
+name: Update futures
+
+on:
+  # Timing comes from Google Apps Script (apps-script/Code.gs, function triggerFutures), which sends this event every 15 minutes,
+  # day and night. GitHub's own cron schedule is not used because it is not reliable.
+  repository_dispatch:
+    types: [trigger-futures-pull]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# One run at a time, so two runs never write or commit at the same moment.
+concurrency:
+  group: futures-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      INTERVAL_MIN: "15"        # keep equal to the Apps Script trigger interval (shown on the page)
+      TOP_N: "50"               # per platform: the top 50 by volume + the top 50 by 24-hour volume are kept
+      EXCLUDE_GAMES: "1"        # 1 = leave out sports games (Trendslope's Sports site has them), 0 = keep them
+      CHART_BETS: "2"           # bets drawn as lines on each graph (0 = no graphs)
+      CHART_DAYS: "30"          # how far back the graph reaches
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Read Polymarket and Kalshi and rebuild the board
+        run: python futures.py run
+
+      - name: Commit data
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data state
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Update futures"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase origin "$GITHUB_REF_NAME" && git push; then
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; retrying..."
+            sleep $((RANDOM % 6 + 3))
+          done
+          echo "Could not push after 5 attempts." >&2
+          exit 1
