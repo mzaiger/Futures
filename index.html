@@ -10,22 +10,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="/ts-embed.js"></script>
 <style>
-:root { --bg:#FFFFFF; --panel:#F2F7FD; --line:#D9E5F2; --text:#10233F; --text-dim:#64798E; --accent:#ED1C24; --ink:#C4151C; --warm:#F2A93B; --up:#1E9E5A; --down:#D6403A; --radius:10px; }
+:root { --bg:#FFFFFF; --panel:#F2F7FD; --line:#D9E5F2; --text:#10233F; --text-dim:#64798E; --blue:#1B63E0; --warm:#F2A93B; --up:#1E9E5A; --down:#D6403A; --radius:10px; }
 * { box-sizing: border-box; }
 /* ---- page ---- */
 html, body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:'Inter',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
-body { min-height:100vh; background-image: radial-gradient(circle at 12% 0%, rgba(237,28,36,0.028), transparent 42%), radial-gradient(circle at 88% 6%, rgba(237,28,36,0.02), transparent 38%); }
+body { min-height:100vh; background-image: radial-gradient(circle at 12% 0%, rgba(27,99,224,0.07), transparent 45%), radial-gradient(circle at 88% 6%, rgba(27,99,224,0.05), transparent 40%); }
 header { padding:22px 24px 4px; max-width:1700px; margin:0 auto; }
 .eyebrow-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:6px; }
-.eyebrow { font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink); margin:0; }
+.eyebrow { font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--blue); margin:0; }
 .updated-row { display:flex; align-items:center; gap:10px; font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--text-dim); }
 button { font-family:inherit; cursor:pointer; }
 .refresh-btn, .sort-btn { background:var(--panel); border:1px solid var(--line); color:var(--text-dim); border-radius:6px; padding:6px 11px; font-family:'IBM Plex Mono',monospace; font-size:12px; }
-.refresh-btn { color:var(--ink); }
-.refresh-btn:hover { border-color:var(--accent); }
+.refresh-btn { color:var(--blue); }
+.refresh-btn:hover { border-color:var(--blue); }
 .refresh-btn:disabled { opacity:.5; cursor:default; }
-.sort-btn.active { border-color:var(--accent); color:var(--ink); }
-.refresh-btn:focus-visible, .sort-btn:focus-visible, .tab-btn:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.sort-btn.active { border-color:var(--blue); color:var(--blue); }
+.refresh-btn:focus-visible, .sort-btn:focus-visible, .tab-btn:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
 h1 { font-family:'Oswald',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.02em; font-size:clamp(26px,4vw,38px); line-height:1; margin:0 0 6px; }
 .sub { color:var(--text-dim); font-size:13px; margin:0; max-width:900px; line-height:1.5; }
 main { max-width:1700px; margin:0 auto; padding:0 24px 60px; }
@@ -33,7 +33,7 @@ main { max-width:1700px; margin:0 auto; padding:0 24px 60px; }
 .tabs { display:flex; flex-wrap:wrap; gap:4px; background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:3px; }
 .tab-btn { font-family:'Oswald',sans-serif; font-weight:600; letter-spacing:.04em; text-transform:uppercase; font-size:12.5px; color:var(--text-dim); background:transparent; border:none; border-radius:999px; padding:7px 14px; white-space:nowrap; }
 .tab-btn:hover { color:var(--text); }
-.tab-btn.active { background:var(--accent); color:#fff; }
+.tab-btn.active { background:var(--blue); color:#fff; }
 .tabs.sources .tab-btn { font-size:14px; padding:8px 18px; }
 .tab-btn .n { font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:500; letter-spacing:0; opacity:.75; margin-left:6px; }
 @media (max-width:520px) { .tabs.sources .tab-btn { padding:8px 10px; font-size:13px; } }
@@ -45,7 +45,7 @@ main { max-width:1700px; margin:0 auto; padding:0 24px 60px; }
 .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:14px; }
 .empty { text-align:center; padding:70px 20px; color:var(--text-dim); font-family:'IBM Plex Mono',monospace; font-size:13px; grid-column:1/-1; line-height:1.6; }
 .foot { margin-top:28px; padding-top:14px; border-top:1px solid var(--line); font-size:12px; line-height:1.6; color:var(--text-dim); max-width:1100px; }
-.foot a { color:var(--ink); }
+.foot a { color:var(--blue); }
 @media (max-width:700px) { header, main { padding-left:14px; padding-right:14px; } .grid { grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:10px; } }
 /* ---- tile: Trendslope's css/futures.css is a copy of this part ---- */
 .card { position:relative; display:flex; flex-direction:column; background:#fff; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; box-shadow:0 1px 2px rgba(16,35,63,.04); }
@@ -63,23 +63,21 @@ main { max-width:1700px; margin:0 auto; padding:0 24px 60px; }
 .thumb-wrap.photo:after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 45%); pointer-events:none; }
 .thumb-wrap img.logo { width:76px; height:76px; object-fit:contain; border-radius:16px; background:#fff; padding:12px; border:1px solid var(--line); }
 .thumb-wrap .nochart { position:absolute; left:0; right:0; bottom:8px; text-align:center; font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--text-dim); }
-.thumb-fallback { width:76px; height:76px; border-radius:16px; background:#fff; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-family:'Oswald',sans-serif; font-size:22px; letter-spacing:.04em; color:var(--ink); }
+.thumb-fallback { width:76px; height:76px; border-radius:16px; background:#fff; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-family:'Oswald',sans-serif; font-size:22px; letter-spacing:.04em; color:var(--blue); }
 .rank-pill { position:absolute; top:8px; right:8px; z-index:2; background:rgba(255,255,255,.93); border:1px solid var(--line); border-radius:999px; padding:3px 10px; font-family:'IBM Plex Mono',monospace; font-size:15px; font-weight:500; }
 .fav-toggle { position:absolute; top:8px; left:8px; z-index:3; width:38px; height:38px; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,.93); border:1px solid var(--line); border-radius:999px; cursor:pointer; }
 .fav-toggle input { position:absolute; inset:0; opacity:0; margin:0; cursor:pointer; }
 .fav-star { font-size:20px; line-height:1; color:var(--text-dim); pointer-events:none; transition:color .15s ease, transform .15s ease; }
 .fav-toggle input:checked ~ .fav-star { color:var(--warm); transform:scale(1.1); }
-.fav-toggle input:focus-visible ~ .fav-star { outline:2px solid var(--accent); border-radius:4px; }
+.fav-toggle input:focus-visible ~ .fav-star { outline:2px solid var(--blue); border-radius:4px; }
 .body { padding:12px 14px 13px; display:flex; flex-direction:column; flex:1; }
 .ticker-row { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; margin:0 0 3px; }
 .fq { font-family:'Oswald',sans-serif; font-weight:600; font-size:18px; line-height:1.2; letter-spacing:.01em; margin:0; overflow-wrap:anywhere; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
 .fq a { color:inherit; text-decoration:none; border-bottom:2px solid transparent; }
-.fq a:hover { color:var(--ink); border-bottom-color:var(--accent); }
-.fq a:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
-.fq .arrow { font-family:'IBM Plex Mono',monospace; font-size:.62em; font-weight:600; color:var(--ink); margin-left:4px; vertical-align:.12em; }
-.kind { font-family:'IBM Plex Mono',monospace; font-size:10.5px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; border:1px solid var(--line); background:var(--panel); border-radius:5px; padding:1px 6px; white-space:nowrap; margin-top:3px; }
-.kind.kalshi { color:#0B7A55; }
-.kind.polymarket { color:#1D4ED8; }
+.fq a:hover { color:var(--blue); border-bottom-color:var(--blue); }
+.fq a:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+.fq .arrow { font-family:'IBM Plex Mono',monospace; font-size:.62em; font-weight:600; color:var(--blue); margin-left:4px; vertical-align:.12em; }
+.kind { font-family:'IBM Plex Mono',monospace; font-size:10.5px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--blue); border:1px solid var(--line); background:var(--panel); border-radius:5px; padding:1px 6px; white-space:nowrap; margin-top:3px; }
 .name { font-size:12.5px; line-height:1.3; color:var(--text-dim); margin:0 0 9px; overflow-wrap:anywhere; min-height:1.3em; }
 .bets { list-style:none; margin:0 0 10px; padding:0; display:grid; gap:4px; }
 .bets li { display:grid; grid-template-columns:8px minmax(0,1fr) auto; align-items:center; gap:8px; padding:5px 9px; border:1px solid var(--line); border-radius:7px; background:linear-gradient(90deg,var(--ct,rgba(100,121,142,.11)) 0 var(--w),transparent var(--w)); }
@@ -92,13 +90,13 @@ main { max-width:1700px; margin:0 auto; padding:0 24px 60px; }
 .chip .val { display:flex; justify-content:center; align-items:baseline; line-height:1.25; margin-bottom:6px; }
 .chip .rk { display:block; margin-top:auto; padding-top:5px; border-top:1px solid var(--line); font-size:13.5px; font-weight:700; color:var(--text); }
 .chip .rk.soft { font-size:12px; font-weight:600; color:var(--text-dim); }
-.chip .rk.soon { color:var(--ink); }
+.chip .rk.soon { color:var(--blue); }
 .when { font-family:'IBM Plex Mono',monospace; font-size:11.5px; font-weight:400; color:var(--text-dim); margin:9px 0 0; line-height:1.4; }
 .when b { font-weight:500; color:var(--text); }
 .links { display:grid; gap:6px; width:100%; margin-top:auto; padding-top:8px; }
-.links a { display:flex; align-items:center; justify-content:center; gap:7px; min-width:0; height:42px; background:var(--panel); border:1px solid var(--line); border-radius:8px; color:var(--text); text-decoration:none; font-family:'IBM Plex Mono',monospace; font-size:14px; font-weight:600; transition:border-color .15s ease, background .15s ease; }
-.links a:hover { border-color:var(--accent); background:#fff; }
-.links a:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.links a { display:flex; align-items:center; justify-content:center; gap:7px; min-width:0; height:42px; background:var(--panel); border:1px solid var(--line); border-radius:8px; color:var(--blue); text-decoration:none; font-family:'IBM Plex Mono',monospace; font-size:14px; font-weight:600; transition:border-color .15s ease, background .15s ease; }
+.links a:hover { border-color:var(--blue); background:#fff; }
+.links a:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
 .links img { width:22px; height:22px; display:block; flex:none; }
 .links .arrow { font-size:15px; line-height:1; }
 @media (max-width:700px) { .thumb-wrap { height:132px; } .fq { font-size:16.5px; } .chip { font-size:13px; } .bets .bp { font-size:13.5px; } .links .arrow { display:none; } }
@@ -112,7 +110,7 @@ main { max-width:1700px; margin:0 auto; padding:0 24px 60px; }
     <div class="updated-row"><span id="lastUpdated">Last updated: —</span><button class="refresh-btn" id="refreshBtn" type="button">Refresh</button></div>
   </div>
   <h1>Futures</h1>
-  <p class="sub">The biggest futures on Kalshi and Polymarket: bets on what happens next, from elections and the Fed to crypto and culture. Each tile shows the four bets with the highest chance (<b>63%</b> means the market gives it a 63% chance), the volume traded all time and in the last 24 hours, when the future opened and when it comes due, plus a graph of how the leading bets' chances have moved. Sports games are left out (the Sports site has them). Sort by <b>Volume</b>, <b>24h Volume</b> (what is busiest right now) or <b>Newest</b> (the day each opened); with both platforms showing, #1 of each comes first, then #2 of each. Star a future to keep it handy.</p>
+  <p class="sub">The biggest futures on Kalshi and Polymarket: bets on what happens next, from elections and the Fed to crypto and culture. Each tile shows the four bets with the highest chance (<b>63%</b> means the market gives it a 63% chance), the volume traded all time and in the last 24 hours, when the future opened and when it comes due, plus a graph of how the leading bets' chances have moved. Sports games are left out (the Sports site has them). Pick <b>Kalshi</b> or <b>Polymarket</b>, then sort by <b>Volume</b>, <b>24h Volume</b> (what is busiest right now) or <b>Newest</b> (the day each opened). Star a future to keep it handy.</p>
 </header>
 <main>
   <div class="controls">
@@ -250,13 +248,11 @@ function cardHtml(f, o) {                                                       
 
 // ---- page ----
 const TABS = [
-  { k: 'all', l: 'All', hint: 'Kalshi and Polymarket together: #1 of each, then #2 of each, and so on' },
   { k: 'kalshi', l: 'Kalshi', hint: 'The biggest futures on Kalshi' },
   { k: 'polymarket', l: 'Polymarket', hint: 'The biggest futures on Polymarket' },
 ];
-const ORDER = { kalshi: 0, polymarket: 1 };
 let board = null;
-let tab = pref('futures_tab', 'all'); if (!TABS.some(t => t.k === tab)) tab = 'all';
+let tab = pref('futures_tab', 'kalshi'); if (!TABS.some(t => t.k === tab)) tab = 'kalshi';
 let sort = pref('futures_sort', 'v'); if (!['v', 'v24', 'new'].includes(sort)) sort = 'v';                   // v = volume (all time), v24 = volume in the last 24 hours, new = newest
 let favOnly = pref('futures_favonly', '0') === '1';
 let favs = new Set((() => { try { const a = JSON.parse(pref('futures_favs', '[]')); return Array.isArray(a) ? a.filter(x => typeof x === 'string') : []; } catch { return []; } })());
@@ -288,24 +284,23 @@ function render() {
   }
   const top = board.top || 50;
   const REST = 1e6;                                                                                     // futures without that rank go last
-  const byV = (a, b) => (a.rv || REST) - (b.rv || REST) || ORDER[a.p] - ORDER[b.p] || (b.v || 0) - (a.v || 0);        // #1 of each platform, then #2 of each, and so on
-  const by24 = (a, b) => (a.r24 || REST) - (b.r24 || REST) || ORDER[a.p] - ORDER[b.p] || (b.v24 || 0) - (a.v24 || 0);
+  const byV = (a, b) => (a.rv || REST) - (b.rv || REST) || (b.v || 0) - (a.v || 0);
+  const by24 = (a, b) => (a.r24 || REST) - (b.r24 || REST) || (b.v24 || 0) - (a.v24 || 0);
   const byNew = (a, b) => (Date.parse(b.born) || 0) - (Date.parse(a.born) || 0) || byV(a, b);
   const order = sort === 'v24' ? by24 : sort === 'new' ? byNew : byV;
-  let list = all.filter(x => tab === 'all' || x.p === tab);
+  let list = all.filter(x => x.p === tab);
   if (favOnly) {                                                                                        // favorites: whatever their rank, plus greyed-out ones that left the board
     const have = new Map(all.map(x => [x.id, x]));
-    const mine = [...favs].filter(id => tab === 'all' || idPlat(id) === tab).map(id => have.get(id) || ghost(id));
+    const mine = [...favs].filter(id => idPlat(id) === tab).map(id => have.get(id) || ghost(id));
     list = [...mine.filter(x => !x.ghost).sort(order), ...mine.filter(x => x.ghost)];
   } else {
-    if (sort === 'v') list = list.filter(x => x.rv);                                                    // the top 50 by volume on each platform
-    if (sort === 'v24') list = list.filter(x => x.r24);                                                 // the top 50 by 24-hour volume on each platform
-    list.sort(order);                                                                                   // newest: every future on the board, newest first
+    if (sort === 'v') list = list.filter(x => x.rv);                                                    // the top 50 by volume
+    if (sort === 'v24') list = list.filter(x => x.r24);                                                 // the top 50 by 24-hour volume
+    list.sort(order);                                                                                   // newest: every future on the board for this platform, newest first
   }
-  const nK = list.filter(x => x.p === 'kalshi').length, nP = list.filter(x => x.p === 'polymarket').length;
   const how = sort === 'v24' ? 'volume in the last 24 hours' : sort === 'new' ? 'newest first (the day each opened)' : 'volume (all time)';
-  $('count').textContent = favOnly ? `${list.length} favorite${list.length === 1 ? '' : 's'} · sorted by ${how}`
-    : `${[nK && `${nK} Kalshi`, nP && `${nP} Polymarket`].filter(Boolean).join(' + ')} futures · sorted by ${how}`;
+  $('count').textContent = favOnly ? `${list.length} favorite${list.length === 1 ? '' : 's'} on ${PLAT[tab].name} · sorted by ${how}`
+    : `${list.length} ${PLAT[tab].name} futures · sorted by ${how}`;
   grid.innerHTML = list.length ? list.map(f => cardHtml(f, { fav: favs.has(f.id), sort, top })).join('')
     : `<div class="empty">${favOnly ? 'No favorites yet. Star a future to pin it here.' : 'No futures on this tab yet.'}</div>`;
   const notes = [];
@@ -319,9 +314,13 @@ function render() {
   $('foot').innerHTML = `A future is one event; its tile shows the 4 bets with the highest chance. Each bet's chance is in percent: the market's last trade, or the middle of its bid and ask when nothing has traded yet. The graph shows how the chance of the first ${lines > 1 ? lines + ' bets' : 'bet'} moved, for up to ${board.chart_days || 30} days. <b>Open</b> is the day the future opened. Each platform's list is its top ${top} by volume plus its top ${top} by volume in the last 24 hours (many are on both), so <b>Newest</b> can show more than ${top} per platform; <b>${top}+</b> means a future is not in the top ${top} of that list. Sports games are left out (single games, spreads, totals and props); sports futures such as championship winners stay. Polymarket volume is in US dollars; Kalshi counts contracts, each of which pays $1 if it wins, so the two are not directly comparable. Data from <a href="https://docs.polymarket.com/">Polymarket</a> and <a href="https://docs.kalshi.com/">Kalshi</a> public market data, refreshed about every ${board.interval || 15} minutes. For information only, not betting or financial advice; not affiliated with either platform.`;
 }
 
+function tabCount(p) {                                                                                  // how many futures that tab shows with the current sort / favorites filter
+  const L = board ? board.futures.filter(x => x.p === p) : [];
+  if (favOnly) return [...favs].filter(id => idPlat(id) === p).length;
+  return sort === 'v' ? L.filter(x => x.rv).length : sort === 'v24' ? L.filter(x => x.r24).length : L.length;
+}
 function renderTabs() {
-  const all = board ? board.futures : [];
-  $('sources').innerHTML = TABS.map(t => `<button class="tab-btn${t.k === tab ? ' active' : ''}" data-tab="${t.k}" title="${esc(t.hint)}">${t.l}<span class="n">${t.k === 'all' ? all.length : all.filter(x => x.p === t.k).length}</span></button>`).join('');
+  $('sources').innerHTML = TABS.map(t => `<button class="tab-btn${t.k === tab ? ' active' : ''}" data-tab="${t.k}" title="${esc(t.hint)}">${t.l}<span class="n">${tabCount(t.k)}</span></button>`).join('');
   document.querySelectorAll('[data-sort]').forEach(b => b.classList.toggle('active', b.dataset.sort === sort));
   $('favBtn').classList.toggle('active', favOnly);
 }

@@ -13,7 +13,7 @@ A static board of the biggest **futures** (prediction-market events) on **Kalshi
 | **Bets** | The 4 bets with the highest chance, each with its **chance in percent** (63% = the market gives it a 63% chance). The shaded bar behind a row is that chance. "top 4 of 14 bets" says how many there are. A bet's chance is the market's last trade, or the middle of its bid and ask when nothing has traded yet. |
 | **All time** | Total volume since the future opened, with its rank on that platform (`50+` = not in the top 50). |
 | **24 hours** | Volume in the last 24 hours, with its rank on that platform. |
-| **Due** | When trading closes (with how far away that is; red when it is within a week). |
+| **Due** | When trading closes (with how far away that is; blue when it is within a week). |
 | **Open:** | The day the future opened, and how long ago that was. |
 | **View on Kalshi / Polymarket** | Link, with the site's favicon. |
 
@@ -21,9 +21,9 @@ Polymarket volume is in **US dollars**. Kalshi counts **contracts**, each of whi
 
 ## The page
 
-- **Tabs:** All, Kalshi, Polymarket. On **All**, #1 of each platform comes first, then #2 of each, and so on.
-- **Sort:** **Volume** (all time), **24h Volume**, or **Newest** (the day each opened). Volume and 24h Volume show each platform's top 50 by that number; Newest shows every future on the board.
-- **Favorites:** the star on a tile. Stars are stored in the browser (`futures_favs`); Trendslope uses the same list. A favorite that has left the board shows greyed out.
+- **Tabs:** Kalshi and Polymarket. Pick one; the page remembers which.
+- **Sort:** **Volume** (all time), **24h Volume**, or **Newest** (the day each opened). Volume and 24h Volume show that platform's top 50 by that number; Newest shows every future of that platform on the board. The number on each tab is how many it is showing.
+- **Favorites:** the star on a tile; the Favorites button shows the stars of the platform you are on. Stars are stored in the browser (`futures_favs`); Trendslope uses the same list. A favorite that has left the board shows greyed out.
 - It re-reads `data/board.json` every 5 minutes, or when you press Refresh.
 
 ## How the futures are picked
@@ -49,7 +49,7 @@ futures.py              reads both platforms, ranks, builds data/board.json
 requirements.txt        requests, curl_cffi
 data/board.json         the board (written by the workflow)
 state/history.json      saved price histories for the graphs (written hourly)
-apps-script/Code.gs     the Google Apps Script timer
+apps-scripts/Code.gs     the Google Apps Script timer
 .github/workflows/futures.yml   the workflow
 ```
 
@@ -68,7 +68,7 @@ To try things on your own computer: `pip install -r requirements.txt`, then `pyt
 
 GitHub's own cron is not reliable, so a Google Apps Script sends the workflow a `repository_dispatch` event every 15 minutes (the same pattern as the Stock & Crypto Board). Kalshi and Polymarket never close, so it sends on every tick.
 
-1. Go to [script.google.com](https://script.google.com). Use your existing project or create one, and add the contents of `apps-script/Code.gs`.
+1. Go to [script.google.com](https://script.google.com). Use your existing project or create one, and add the contents of `apps-scripts/Code.gs`.
 2. **Project Settings > Script properties**: add `GITHUB_TOKEN` (the same token your other boards use). If it is a fine-grained token, give it access to the **Futures** repo (Contents: read and write). A classic token needs the `repo` scope.
 3. **Triggers > Add trigger**: function `triggerFutures`, event source **Time-driven**, **Minutes timer**, **Every 15 minutes**.
 4. Run `testFutures` once by hand. The log says `Futures workflow dispatched.` (HTTP 204); 401 or 403 means the token, 404 means the repo name or the token's access.
